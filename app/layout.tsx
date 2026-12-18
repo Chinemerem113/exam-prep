@@ -3,7 +3,8 @@ import React, { ReactNode } from 'react'
 import { Metadata, Viewport } from 'next';
 import "./globals.css"
 //import page from './page';
-import Page from './page';
+//import Page from './page';
+//import SplashScreen from './onboarding/splashscreen';
 
 export const metadata: Metadata = {
   title: "IMSU Exam Prep",
@@ -25,24 +26,13 @@ export const viewport: Viewport = {
   initialScale: 1,
 }
 
-/*
-export default function RootLayout({ children }: LayoutProps<"/">) {
-  return (
-      <div>
-        {children}
-      <Page />
-      </div> 
-    
-  )
-}
-*/
-
 export default function RootLayout({
   children,
 }: Readonly<{children: ReactNode;}>) {
   return (
     <html lang='en'>
       <body>
+
         {children}
       </body>
     </html>

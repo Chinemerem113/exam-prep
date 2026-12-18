@@ -1,13 +1,28 @@
 
 
 
-import { createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, sendPasswordResetEmail, updateProfile, type User } from "firebase/auth";
+import { 
+    createUserWithEmailAndPassword, 
+    signInWithEmailAndPassword, 
+    signOut, 
+    sendPasswordResetEmail, 
+    updateProfile, 
+    deleteUser,
+    onAuthStateChanged,
+    type User 
+} from "firebase/auth";
 
-import { doc, setDoc, getDoc, serverTimestamp } from "firebase/firestore";
+import { 
+    doc, 
+    setDoc, 
+    getDoc, 
+    serverTimestamp 
+} from "firebase/firestore";
 
 import { db, auth } from "./firebase";
 
 import type { DocumentData } from "firebase/firestore";
+import { callbackify } from "util";
 
 //STUDENT REGISTRATION
 export const registerUser = async (
@@ -94,3 +109,10 @@ export const getUserProfile = async (
 
     return userSnapshot.data();
 }
+
+//Listen for Firebase Authentication
+export const subscribeToAuthChanges = (
+    callback: (user: User | null) => void
+) => {
+    return onAuthStateChanged(auth, callback);
+};
